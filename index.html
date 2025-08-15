@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ผู้ช่วยขายเสื้อผ้าวัยรุ่น</title>
+    <style>
+        /* สไตล์พื้นฐาน */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background-color: #fff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        header h1 {
+            color: #2c3e50;
+        }
+        .chat-box {
+            border: 1px solid #ddd;
+            height: 400px;
+            overflow-y: scroll;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        .chat-message {
+            margin-bottom: 15px;
+            display: flex;
+        }
+        .user-message {
+            justify-content: flex-end;
+        }
+        .ai-message {
+            justify-content: flex-start;
+        }
+        .message-bubble {
+            padding: 10px 15px;
+            border-radius: 20px;
+            max-width: 70%;
+            word-wrap: break-word;
+        }
+        .user-bubble {
+            background-color: #3498db;
+            color: #fff;
+        }
+        .ai-bubble {
+            background-color: #e9e9eb;
+            color: #333;
+        }
+        .input-area {
+            display: flex;
+        }
+        .input-area input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            margin-right: 10px;
+            font-size: 16px;
+        }
+        .input-area button {
+            padding: 10px 20px;
+            background-color: #2ecc71;
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .input-area button:hover {
+            background-color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI ผู้ช่วยขายเสื้อผ้าวัยรุ่น</h1>
+            <p>สอบถามได้เลย!</p>
+        </header>
+        
+        <div class="chat-box" id="chat-box">
+            <div class="chat-message ai-message">
+                <div class="message-bubble ai-bubble">
+                    สวัสดีครับ! ผมคือ AI ผู้ช่วยขายเสื้อผ้าวัยรุ่น มีอะไรให้ช่วยไหมครับ?
+                </div>
+            </div>
+        </div>
+        
+        <div class="input-area">
+            <input type="text" id="user-input" placeholder="พิมพ์ข้อความของคุณ...">
+            <button onclick="sendMessage()">ส่ง</button>
+        </div>
+    </div>
+
+    <script>
+        // โค้ด JavaScript สำหรับการทำงานของแอป
+        const chatBox = document.getElementById('chat-box');
+        const userInput = document.getElementById('user-input');
+
+        function sendMessage() {
+            const userMessage = userInput.value;
+            if (userMessage.trim() === '') return;
+
+            // แสดงข้อความของผู้ใช้
+            appendMessage(userMessage, 'user');
+
+            // แสดงข้อความตอบกลับจาก AI (ในตัวอย่างนี้ใช้ข้อความจำลอง)
+            setTimeout(() => {
+                const aiResponse = getAiResponse(userMessage);
+                appendMessage(aiResponse, 'ai');
+            }, 500);
+
+            // ล้างช่อง input
+            userInput.value = '';
+        }
+
+        function appendMessage(message, sender) {
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('chat-message');
+            messageElement.classList.add(sender === 'user' ? 'user-message' : 'ai-message');
+            
+            const bubbleElement = document.createElement('div');
+            bubbleElement.classList.add('message-bubble');
+            bubbleElement.classList.add(sender === 'user' ? 'user-bubble' : 'ai-bubble');
+            bubbleElement.textContent = message;
+
+            messageElement.appendChild(bubbleElement);
+            chatBox.appendChild(messageElement);
+            
+            // เลื่อนไปที่ข้อความล่าสุด
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function getAiResponse(userMessage) {
+            const lowerCaseMessage = userMessage.toLowerCase();
+            if (lowerCaseMessage.includes('เสื้อยืด')) {
+                return 'เสื้อยืดของเรามีหลายแบบเลยครับ ทั้งลายกราฟิกและสีพื้น อยากได้แบบไหนเป็นพิเศษไหมครับ?';
+            } else if (lowerCaseMessage.includes('กางเกงยีนส์')) {
+                return 'เรามีกางเกงยีนส์ทรงกระบอก ทรงเดฟ และทรงขากระบอกใหญ่ครับ สนใจแบบไหนดี?';
+            } else if (lowerCaseMessage.includes('โปรโมชั่น')) {
+                return 'ตอนนี้มีโปรโมชั่นซื้อ 2 ชิ้นลด 10% ครับ! สนใจดูสินค้าโปรโมชั่นไหม?';
+            } else if (lowerCaseMessage.includes('สวัสดี')) {
+                return 'สวัสดีครับ! ยินดีที่ได้ให้บริการ มีอะไรให้ช่วยแนะนำเรื่องเสื้อผ้าไหมครับ?';
+            } else if (lowerCaseMessage.includes('ขอบคุณ')) {
+                return 'ยินดีครับ! หากมีคำถามเพิ่มเติม ถามได้ตลอดเลยนะครับ';
+            } else {
+                return 'ไม่ทราบว่าคุณกำลังมองหาเสื้อผ้าแนวไหนอยู่ครับ? ลองบอกสไตล์ที่คุณชอบมาได้เลย';
+            }
+        }
+    </script>
+</body>
+</html>
